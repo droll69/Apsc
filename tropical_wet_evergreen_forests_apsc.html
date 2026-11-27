@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tropical Wet Evergreen Forests of India — APSC Study Matrix</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --surface: #161d24;
+    --surface-hover: #1d2630;
+    --border: #2a3642;
+    --text: #e6edf3;
+    --text-muted: #8b9bb0;
+    --accent-ne: #2ea043;
+    --accent-ne-bg: rgba(46, 160, 67, 0.14);
+    --accent-wg: #1f6feb;
+    --accent-wg-bg: rgba(31, 111, 235, 0.14);
+    --accent-is: #d29922;
+    --accent-is-bg: rgba(210, 153, 34, 0.14);
+    --tag-flora: #3fb950;
+    --tag-fauna: #58a6ff;
+    --tag-site: #d2a8ff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .kpi-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .kpi-val {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover {
+    color: var(--text);
+    border-color: #485b6e;
+  }
+
+  .btn.active {
+    background: #232e3b;
+    color: var(--text);
+    border-color: #58a6ff;
+  }
+
+  .search-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    min-width: 260px;
+    outline: none;
+  }
+
+  .search-box:focus {
+    border-color: #58a6ff;
+  }
+
+  /* Data Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  thead th {
+    background: #12181f;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s ease;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: var(--surface-hover);
+  }
+
+  td {
+    padding: 14px 16px;
+    vertical-align: top;
+  }
+
+  .col-state {
+    width: 18%;
+    min-width: 165px;
+  }
+
+  .col-belt {
+    width: 34%;
+    min-width: 260px;
+  }
+
+  .col-bio {
+    width: 48%;
+    min-width: 340px;
+  }
+
+  .state-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-ne {
+    background: var(--accent-ne-bg);
+    color: #56d364;
+    border: 1px solid rgba(46, 160, 67, 0.35);
+  }
+
+  .badge-wg {
+    background: var(--accent-wg-bg);
+    color: #79c0ff;
+    border: 1px solid rgba(31, 111, 235, 0.35);
+  }
+
+  .badge-is {
+    background: var(--accent-is-bg);
+    color: #e3b341;
+    border: 1px solid rgba(210, 153, 34, 0.35);
+  }
+
+  .belt-desc {
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .sites-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .bio-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bio-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: baseline;
+  }
+
+  .mini-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    min-width: 48px;
+  }
+
+  .lbl-site { color: var(--tag-site); }
+  .lbl-flora { color: var(--tag-flora); }
+  .lbl-fauna { color: var(--tag-fauna); }
+
+  .pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    color: #d0d7de;
+  }
+
+  .pill.highlight {
+    background: rgba(46, 160, 67, 0.16);
+    border-color: rgba(63, 185, 80, 0.45);
+    color: #7ee787;
+    font-weight: 600;
+  }
+
+  .empty-msg {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 12px; }
+    .search-box { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Tropical Wet Evergreen Forests of India</h1>
+      <div class="subtitle">State-wise APSC Geography &amp; Environment Quick-Reference Matrix</div>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Annual Rainfall</div>
+      <div class="kpi-val">&gt; 200 – 250 cm</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Mean Temp &amp; Humidity</div>
+      <div class="kpi-val">25°C–27°C | &gt;77%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Canopy Height</div>
+      <div class="kpi-val">45 – 60 meters</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Major Macro-Zones</div>
+      <div class="kpi-val">3 Zones (10 Units)</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="filter-group" id="regionFilters">
+      <button class="btn active" data-region="all">All Regions (10)</button>
+      <button class="btn" data-region="ne">Northeast India (APSC Priority)</button>
+      <button class="btn" data-region="wg">Western Ghats</button>
+      <button class="btn" data-region="is">Islands &amp; Eastern Outliers</button>
+    </div>
+    <input type="text" id="searchInput" class="search-box" placeholder="Filter by state, site, flora, or fauna...">
+  </div>
+
+  <div class="table-wrap">
+    <table id="forestTable">
+      <thead>
+        <tr>
+          <th class="col-state">State / UT &amp; Region</th>
+          <th class="col-belt">Forest Belt &amp; Protected Areas</th>
+          <th class="col-bio">Dominant Flora &amp; Endemic Fauna</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Northeast India -->
+        <tr data-region="ne">
+          <td class="col-state">
+            <span class="state-name">Assam</span>
+            <span class="badge badge-ne">Northeast • High APSC Priority</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc">Upper Assam Valley (Tinsukia, Dibrugarh, Sivasagar, Jorhat, Golaghat) &amp; Barak Valley / Cachar Hills (Dima Hasao, Cachar, Karimganj).</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill highlight">Dehing Patkai NP</span>
+              <span class="pill">Joypur RF</span>
+              <span class="pill">Barail WLS</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill highlight">Hollong (Dipterocarpus macrocarpus — State Tree)</span>
+                <span class="pill">Mekai (Shorea assamica)</span>
+                <span class="pill">Nahor (Mesua ferrea)</span>
+                <span class="pill">Hollock</span>
+                <span class="pill">Bamboo &amp; Orchids</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Western Hoolock Gibbon</span>
+                <span class="pill">Clouded Leopard</span>
+                <span class="pill">White-winged Wood Duck</span>
+                <span class="pill">Asian Elephant</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-region="ne">
+          <td class="col-state">
+            <span class="state-name">Arunachal Pradesh</span>
+            <span class="badge badge-ne">Northeast • High APSC Priority</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc">Lower slopes of the Eastern Himalayas and Patkai hills (Changlang, Tirap, Lohit, Papum Pare).</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill">Namdapha NP</span>
+              <span class="pill">Pakke Tiger Reserve</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill">Hollong</span>
+                <span class="pill">Mekai</span>
+                <span class="pill">White Cedar</span>
+                <span class="pill">Indian Chestnut</span>
+                <span class="pill">Giant Ferns &amp; Canes</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Hoolock Gibbon</span>
+                <span class="pill">Red Panda (higher fringes)</span>
+                <span class="pill">Great Hornbill</span>
+                <span class="pill">Clouded Leopard</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-region="ne">
+          <td class="col-state">
+            <span class="state-name">Meghalaya</span>
+            <span class="badge badge-ne">Northeast • High APSC Priority</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc">Southern slopes of Khasi, Jaintia, and Garo Hills (highest rainfall belt around Mawsynram–Cherrapunji).</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill">Nokrek Biosphere Reserve</span>
+              <span class="pill">Balpakram NP</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill">Mesua ferrea</span>
+                <span class="pill">Palaquium</span>
+                <span class="pill">Champa</span>
+                <span class="pill">Wild Citrus</span>
+                <span class="pill">Epiphytes &amp; Orchids</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Hoolock Gibbon</span>
+                <span class="pill">Binturong</span>
+                <span class="pill">Clouded Leopard</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-region="ne">
+          <td class="col-state">
+            <span class="state-name">Nagaland, Manipur, Mizoram, Tripura</span>
+            <span class="badge badge-ne">Northeast • High APSC Priority</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc">Purvanchal hill ranges, Barail extensions, and Tripura hills.</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill">Intanki NP (Nagaland)</span>
+              <span class="pill">Dampa TR (Mizoram)</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill">Dipterocarpus spp.</span>
+                <span class="pill">Garjan</span>
+                <span class="pill">Bamboo &amp; Canes</span>
+                <span class="pill">Wild Banana</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Blyth's Tragopan</span>
+                <span class="pill">Hoolock Gibbon</span>
+                <span class="pill">Slow Loris</span>
+                <span class="pill">Great Indian Hornbill</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Western Ghats -->
+        <tr data-region="wg">
+          <td class="col-state">
+            <span class="state-name">Kerala</span>
+            <span class="badge badge-wg">Western Ghats</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc">Western windward slopes of the Southern Western Ghats (500–1,370 m elevation).</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill">Silent Valley NP</span>
+              <span class="pill">Periyar</span>
+              <span class="pill">Agasthyamalai</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill">Rosewood (Dalbergia latifolia)</span>
+                <span class="pill">Ebony</span>
+                <span class="pill">Mahogany</span>
+                <span class="pill">Aini</span>
+                <span class="pill">Myristica Swamps</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Lion-tailed Macaque</span>
+                <span class="pill">Nilgiri Tahr</span>
+                <span class="pill">Malabar Civet</span>
+                <span class="pill">Great Indian Hornbill</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-region="wg">
+          <td class="col-state">
+            <span class="state-name">Karnataka</span>
+            <span class="badge badge-wg">Western Ghats</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc">Windward slopes in Uttara Kannada, Dakshina Kannada, Kodagu, and Chikkamagaluru.</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill">Kudremukh NP</span>
+              <span class="pill">Brahmagiri WLS</span>
+              <span class="pill">Agumbe</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill">White Cedar</span>
+                <span class="pill">Hopea</span>
+                <span class="pill">Poon</span>
+                <span class="pill">Rosewood</span>
+                <span class="pill">Malabar Kino</span>
+                <span class="pill">Canes</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Lion-tailed Macaque</span>
+                <span class="pill">King Cobra</span>
+                <span class="pill">Malabar Giant Squirrel</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-region="wg">
+          <td class="col-state">
+            <span class="state-name">Tamil Nadu</span>
+            <span class="badge badge-wg">Western Ghats</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc">Western slopes of Nilgiris, Anamalai, and Tirunelveli hills (bordering Kerala).</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill">Anamalai TR</span>
+              <span class="pill">Kalakad Mundanthurai TR</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill">Ebony</span>
+                <span class="pill">Rosewood</span>
+                <span class="pill">Cullenia</span>
+                <span class="pill">Wild Nutmeg</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Lion-tailed Macaque</span>
+                <span class="pill">Grizzled Giant Squirrel</span>
+                <span class="pill">Nilgiri Marten</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-region="wg">
+          <td class="col-state">
+            <span class="state-name">Maharashtra &amp; Goa</span>
+            <span class="badge badge-wg">Western Ghats</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc">Narrow windward strip of the Northern Western Ghats (Sahyadris), south of Mumbai through Goa.</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill">Bhimashankar</span>
+              <span class="pill">Amboli</span>
+              <span class="pill">Bhagwan Mahaveer (Goa)</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill">Jamun</span>
+                <span class="pill">Pisa</span>
+                <span class="pill">Anjani</span>
+                <span class="pill">Ironwood (Memecylon)</span>
+                <span class="pill">Woody Climbers</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Indian Giant Squirrel (Shekru)</span>
+                <span class="pill">Malabar Pied Hornbill</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Islands & Eastern Outliers -->
+        <tr data-region="is">
+          <td class="col-state">
+            <span class="state-name">Andaman &amp; Nicobar Islands</span>
+            <span class="badge badge-is">Islands &amp; Eastern Outliers</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc">Spread across major islands in the Bay of Bengal (annual rainfall &gt; 300 cm).</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill">Campbell Bay NP</span>
+              <span class="pill">Galathea NP</span>
+              <span class="pill">Saddle Peak</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill">Gurjan (Dipterocarpus grandiflorus)</span>
+                <span class="pill">Dipterocarpus kerrii</span>
+                <span class="pill">Andaman Padauk (Pterocarpus dalbergioides)</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Nicobar Megapode</span>
+                <span class="pill">Andaman Wild Pig</span>
+                <span class="pill">Narcondam Hornbill</span>
+                <span class="pill">Saltwater Crocodile</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-region="is">
+          <td class="col-state">
+            <span class="state-name">West Bengal &amp; Odisha</span>
+            <span class="badge badge-is">Islands &amp; Eastern Outliers</span>
+          </td>
+          <td class="col-belt">
+            <div class="belt-desc"><strong>WB:</strong> Sub-Himalayan Duars/Terai foothills (Jalpaiguri, Alipurduar). <strong>Odisha:</strong> Isolated humid pockets in Eastern Ghats/Simlipal fringes.</div>
+            <div class="sites-row">
+              <span class="mini-label lbl-site">Sites:</span>
+              <span class="pill">Buxa TR (WB)</span>
+              <span class="pill">Simlipal Fringes (Odisha)</span>
+            </div>
+          </td>
+          <td class="col-bio">
+            <div class="bio-block">
+              <div class="bio-line">
+                <span class="mini-label lbl-flora">Flora:</span>
+                <span class="pill">Champa</span>
+                <span class="pill">Michelia</span>
+                <span class="pill">Mesua</span>
+                <span class="pill">Canes &amp; Bamboo</span>
+              </div>
+              <div class="bio-line">
+                <span class="mini-label lbl-fauna">Fauna:</span>
+                <span class="pill">Asian Elephant</span>
+                <span class="pill">Gaur</span>
+                <span class="pill">Clouded Leopard (North Bengal)</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-msg" id="emptyMsg">No matching states, species, or protected areas found.</div>
+  </div>
+</div>
+
+<script>
+  const filterBtns = document.querySelectorAll('#regionFilters .btn');
+  const searchInput = document.getElementById('searchInput');
+  const rows = document.querySelectorAll('#forestTable tbody tr');
+  const emptyMsg = document.getElementById('emptyMsg');
+
+  let activeRegion = 'all';
+
+  function filterTable() {
+    const query = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+      const region = row.getAttribute('data-region');
+      const text = row.textContent.toLowerCase();
+      const matchesRegion = activeRegion === 'all' || region === activeRegion;
+      const matchesQuery = !query || text.includes(query);
+
+      if (matchesRegion && matchesQuery) {
+        row.style.display = '';
+        visibleCount++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeRegion = btn.getAttribute('data-region');
+      filterTable();
+    });
+  });
+
+  searchInput.addEventListener('input', filterTable);
+</script>
+</body>
+</html>
